@@ -1,0 +1,49 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\Boand\\MauiBoand\\obj\\Debug\\net8.0-android\\scopedcss\\bundle\\MauiBoand.styles.css",
+      "PackagePath": "staticwebassets\\MauiBoand.styles.css"
+    },
+    {
+      "Id": "D:\\Boand\\MauiBoand\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "D:\\Boand\\MauiBoand\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "D:\\Boand\\MauiBoand\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "D:\\Boand\\MauiBoand\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "D:\\Boand\\MauiBoand\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0-android\\staticwebassets\\msbuild.MauiBoand.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0-android\\staticwebassets\\msbuild.MauiBoand.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0-android\\staticwebassets\\msbuild.build.MauiBoand.props",
+      "PackagePath": "build\\MauiBoand.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0-android\\staticwebassets\\msbuild.buildMultiTargeting.MauiBoand.props",
+      "PackagePath": "buildMultiTargeting\\MauiBoand.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0-android\\staticwebassets\\msbuild.buildTransitive.MauiBoand.props",
+      "PackagePath": "buildTransitive\\MauiBoand.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

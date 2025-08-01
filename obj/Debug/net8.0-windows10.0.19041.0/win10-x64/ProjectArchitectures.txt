@@ -1,0 +1,1 @@
+D:\Maui\MauiBoand\MauiBoand.csproj;x64

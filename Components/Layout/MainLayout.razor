@@ -1,0 +1,30 @@
+﻿@using MauiBoand.Services
+@inherits LayoutComponentBase
+@inject NavMenuStateService NavMenuState
+
+<div class="page">
+    @if (NavMenuState.IsNavMenuVisible)
+    {
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+    }
+
+    <main>
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        NavMenuState.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        NavMenuState.OnChange -= StateHasChanged;
+    }
+}

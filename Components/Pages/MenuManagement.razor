@@ -1,0 +1,122 @@
+@page "/menu-management"
+@using MauiBoand.Models
+@using MauiBoand.Services
+@inject MenuService MenuService
+
+<h3>菜單管理</h3>
+
+<div class="mb-3">
+    <button class="btn btn-primary" @onclick="() => ShowEditDialog(new MenuItem())">新增項目</button>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>編號</th>
+            <th>名稱</th>
+            <th>價格</th>
+            <th>描述</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in menuItems)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@item.Description</td>
+                <td>
+                    <button class="btn btn-warning btn-sm" @onclick="() => ShowEditDialog(item)">編輯</button>
+                    <button class="btn btn-danger btn-sm" @onclick="() => DeleteItem(item.Id)">刪除</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (showDialog)
+{
+    <div class="modal" tabindex="-1" style="display:block">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@(editItem.Id == null ? "新增" : "編輯")項目</h5>
+                    <button type="button" class="btn-close" @onclick="CloseDialog"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">編號</label>
+                        <label class="form-label">@editItem.Id</label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">名稱</label>
+                        <input type="text" class="form-control" @bind="editItem.Name" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">價格</label>
+                        <input type="number" class="form-control" @bind="editItem.Price" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">描述</label>
+                        <textarea class="form-control" @bind="editItem.Description"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseDialog">取消</button>
+                    <button type="button" class="btn btn-primary" @onclick="SaveItem">儲存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<MenuItem> menuItems = new();
+    private bool showDialog;
+    private MenuItem editItem = new();
+
+    protected override void OnInitialized()
+    {
+        LoadItems();
+    }
+
+    private void LoadItems()
+    {
+        menuItems = MenuService.GetAllItems();
+    }
+
+    private void ShowEditDialog(MenuItem item)
+    {
+        editItem = new MenuItem
+        {
+            Id = item.Id,
+            Name = item.Name,
+            Price = item.Price,
+            Description = item.Description
+        };
+        showDialog = true;
+    }
+
+    private void CloseDialog()
+    {
+        showDialog = false;
+    }
+
+    private void SaveItem()
+    {
+        if (string.IsNullOrEmpty(editItem.Id))
+            MenuService.AddItem(editItem);
+        else
+            MenuService.UpdateItem(editItem);
+
+        LoadItems();
+        showDialog = false;
+    }
+
+    private void DeleteItem(string id)
+    {
+        MenuService.DeleteItem(id);
+        LoadItems();
+    }
+}           

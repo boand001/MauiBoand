@@ -1,0 +1,120 @@
+@page "/printer-settings"
+@inject NavigationManager NavigationManager
+
+<h3>印表機設定</h3>
+
+<div class="printer-settings">
+    @if (isLoading)
+    {
+        <div class="loading">載入中...</div>
+    }
+    else
+    {
+        
+
+        <div class="device-list">
+            <h4>可用設備</h4>
+            @if (pairedDevices.Any())
+            {
+                @foreach (var device in pairedDevices)
+                {
+                    <div class="device-item">
+                        <span>@device</span>
+                        
+                    </div>
+                }
+            }
+            else
+            {
+                <p>未找到已配對的藍牙設備</p>
+            }
+        </div>
+
+        <button class="btn btn-secondary" @onclick="RefreshDevices">重新整理設備清單</button>
+    }
+</div>
+
+<style>
+    .printer-settings {
+        padding: 20px;
+    }
+    .device-list {
+        margin: 20px 0;
+    }
+    .device-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        margin: 5px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    .connected-device {
+        background-color: #e8f5e9;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+    .loading {
+        text-align: center;
+        padding: 20px;
+    }
+</style>
+
+@code {
+    private List<string> pairedDevices = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RefreshDevices();
+    }
+
+    private async Task RefreshDevices()
+    {
+        isLoading = true;
+        try
+        {
+            
+        }
+        catch (Exception ex)
+        {
+            // 處理錯誤
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task ConnectToPrinter(string deviceName)
+    {
+        isLoading = true;
+        try
+        {
+            
+        }
+        catch (Exception ex)
+        {
+            // 處理錯誤
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task DisconnectPrinter()
+    {
+        try
+        {   
+            await RefreshDevices();
+        }
+        catch (Exception ex)
+        {
+            // 處理錯誤
+        }
+    }
+}

@@ -1,0 +1,980 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MauiBoand</name>
+    </assembly>
+    <members>
+        <member name="P:MauiBoand.Models.BluetoothDeviceModel.Name">
+            <summary>
+            Device name
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.BluetoothDeviceModel.Address">
+            <summary>
+            Device address/MAC address
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.BluetoothDeviceModel.Id">
+            <summary>
+            Device ID (platform specific)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.BluetoothDeviceModel.PrinterType">
+            <summary>
+            Device type (ESC/POS, Zebra, etc.)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.BluetoothDeviceModel.State">
+            <summary>
+            Connection state
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.BluetoothDeviceModel.Rssi">
+            <summary>
+            Signal strength (RSSI)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.BluetoothDeviceModel.IsPaired">
+            <summary>
+            Whether device is paired/bonded
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.PrinterType">
+            <summary>
+            Printer types supported by the library
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrinterType.Unknown">
+            <summary>
+            Unknown printer type
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrinterType.EscPos">
+            <summary>
+            ESC/POS compatible printers
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrinterType.Zebra">
+            <summary>
+            Zebra printers (ZPL)
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrinterType.Generic">
+            <summary>
+            Generic Bluetooth printer
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.ConnectionState">
+            <summary>
+            Bluetooth connection states
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.ConnectionState.Disconnected">
+            <summary>
+            Not connected
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.ConnectionState.Connecting">
+            <summary>
+            Connecting to device
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.ConnectionState.Connected">
+            <summary>
+            Connected to device
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.ConnectionState.Failed">
+            <summary>
+            Connection failed
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.ConnectionState.Disconnecting">
+            <summary>
+            Disconnecting from device
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.Type">
+            <summary>
+            Data type (text, barcode, qrcode, image)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.Content">
+            <summary>
+            Content to print
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.FontSize">
+            <summary>
+            Font size (for text)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.Alignment">
+            <summary>
+            Alignment (left, center, right)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.IsBold">
+            <summary>
+            Whether text is bold
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.IsUnderlined">
+            <summary>
+            Whether text is underlined
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.BarcodeType">
+            <summary>
+            Barcode type (for barcode data)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.QrErrorLevel">
+            <summary>
+            QR code error correction level
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.ImageData">
+            <summary>
+            Image data (for image type)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.ImageWidth">
+            <summary>
+            Image width (for image type)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrintDataModel.ImageHeight">
+            <summary>
+            Image height (for image type)
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.PrintDataType">
+            <summary>
+            Print data types
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintDataType.Text">
+            <summary>
+            Plain text
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintDataType.Barcode">
+            <summary>
+            Barcode
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintDataType.QrCode">
+            <summary>
+            QR Code
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintDataType.Image">
+            <summary>
+            Image
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintDataType.LineBreak">
+            <summary>
+            Line break
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintDataType.Cut">
+            <summary>
+            Cut paper
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.TextAlignment">
+            <summary>
+            Text alignment options
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.TextAlignment.Left">
+            <summary>
+            Left aligned
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.TextAlignment.Center">
+            <summary>
+            Center aligned
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.TextAlignment.Right">
+            <summary>
+            Right aligned
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.BarcodeType">
+            <summary>
+            Barcode types
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.BarcodeType.Code128">
+            <summary>
+            Code 128
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.BarcodeType.Code39">
+            <summary>
+            Code 39
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.BarcodeType.Ean13">
+            <summary>
+            EAN-13
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.BarcodeType.Ean8">
+            <summary>
+            EAN-8
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.BarcodeType.UpcA">
+            <summary>
+            UPC-A
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.BarcodeType.UpcE">
+            <summary>
+            UPC-E
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.BarcodeType.Itf">
+            <summary>
+            ITF (Interleaved 2 of 5)
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.BarcodeType.Codabar">
+            <summary>
+            Codabar
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.QrCodeErrorLevel">
+            <summary>
+            QR Code error correction levels
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.QrCodeErrorLevel.L">
+            <summary>
+            Low error correction (7%)
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.QrCodeErrorLevel.M">
+            <summary>
+            Medium error correction (15%)
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.QrCodeErrorLevel.Q">
+            <summary>
+            Quartile error correction (25%)
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.QrCodeErrorLevel.H">
+            <summary>
+            High error correction (30%)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsReady">
+            <summary>
+            Whether printer is ready
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsPaused">
+            <summary>
+            Whether printer is paused
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsPrinting">
+            <summary>
+            Whether printer is printing
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsProcessing">
+            <summary>
+            Whether printer is processing
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsWaitingForLabel">
+            <summary>
+            Whether printer is waiting for label
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsWaitingForRibbon">
+            <summary>
+            Whether printer is waiting for ribbon
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsWaitingForMedia">
+            <summary>
+            Whether printer is waiting for media
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsWaitingForHeadUp">
+            <summary>
+            Whether printer is waiting for head up
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.IsWaitingForHeadDown">
+            <summary>
+            Whether printer is waiting for head down
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.ErrorMessage">
+            <summary>
+            Error message if any
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.Temperature">
+            <summary>
+            Printer temperature
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.PrintHeadStatus">
+            <summary>
+            Print head status
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.MediaStatus">
+            <summary>
+            Media status
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterStatusModel.RibbonStatus">
+            <summary>
+            Ribbon status
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.PrinterSettingsModel">
+            <summary>
+            Printer settings information
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterSettingsModel.PrintDarkness">
+            <summary>
+            Print darkness level (0-30)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterSettingsModel.PrintSpeed">
+            <summary>
+            Print speed (1-14)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterSettingsModel.LabelWidth">
+            <summary>
+            Label width in dots
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterSettingsModel.LabelLength">
+            <summary>
+            Label length in dots
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterSettingsModel.MediaType">
+            <summary>
+            Media type
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterSettingsModel.SensorType">
+            <summary>
+            Sensor type
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterSettingsModel.PrintMode">
+            <summary>
+            Print mode
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Models.PrinterSettingsModel.PrintOrientation">
+            <summary>
+            Print orientation
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.PrintHeadStatus">
+            <summary>
+            Print head status
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintHeadStatus.Up">
+            <summary>
+            Print head is up
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintHeadStatus.Down">
+            <summary>
+            Print head is down
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintHeadStatus.Moving">
+            <summary>
+            Print head is moving
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintHeadStatus.Error">
+            <summary>
+            Print head error
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.MediaStatus">
+            <summary>
+            Media status
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.MediaStatus.Loaded">
+            <summary>
+            Media is loaded
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.MediaStatus.Out">
+            <summary>
+            Media is out
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.MediaStatus.Moving">
+            <summary>
+            Media is moving
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.MediaStatus.Error">
+            <summary>
+            Media error
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.RibbonStatus">
+            <summary>
+            Ribbon status
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.RibbonStatus.Loaded">
+            <summary>
+            Ribbon is loaded
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.RibbonStatus.Out">
+            <summary>
+            Ribbon is out
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.RibbonStatus.Moving">
+            <summary>
+            Ribbon is moving
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.RibbonStatus.Error">
+            <summary>
+            Ribbon error
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.PrintMode">
+            <summary>
+            Print mode
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintMode.TearOff">
+            <summary>
+            Tear off mode
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintMode.PeelOff">
+            <summary>
+            Peel off mode
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintMode.Rewind">
+            <summary>
+            Rewind mode
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintMode.Applicator">
+            <summary>
+            Applicator mode
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Models.PrintOrientation">
+            <summary>
+            Print orientation
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintOrientation.Normal">
+            <summary>
+            Normal orientation
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Models.PrintOrientation.Inverted">
+            <summary>
+            Inverted orientation
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.InitializeEscPosAsync">
+            <summary>
+            Initialize printer with ESC/POS commands
+            </summary>
+            <returns>True if initialization successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.SetCodePageAsync(System.Int32)">
+            <summary>
+            Set character code page
+            </summary>
+            <param name="codePage">Code page number</param>
+            <returns>True if setting applied successfully</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.SetPrintDensityAsync(System.Int32)">
+            <summary>
+            Set print density
+            </summary>
+            <param name="density">Print density value</param>
+            <returns>True if setting applied successfully</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.SetPrintSpeedAsync(System.Int32)">
+            <summary>
+            Set print speed
+            </summary>
+            <param name="speed">Print speed value</param>
+            <returns>True if setting applied successfully</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintDoubleHeightTextAsync(System.String,MauiBoand.Models.TextAlignment)">
+            <summary>
+            Print double height text
+            </summary>
+            <param name="text">Text to print</param>
+            <param name="alignment">Text alignment</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintDoubleWidthTextAsync(System.String,MauiBoand.Models.TextAlignment)">
+            <summary>
+            Print double width text
+            </summary>
+            <param name="text">Text to print</param>
+            <param name="alignment">Text alignment</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintDoubleSizeTextAsync(System.String,MauiBoand.Models.TextAlignment)">
+            <summary>
+            Print double height and width text
+            </summary>
+            <param name="text">Text to print</param>
+            <param name="alignment">Text alignment</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintInvertedTextAsync(System.String,MauiBoand.Models.TextAlignment)">
+            <summary>
+            Print inverted text
+            </summary>
+            <param name="text">Text to print</param>
+            <param name="alignment">Text alignment</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintUpsideDownTextAsync(System.String,MauiBoand.Models.TextAlignment)">
+            <summary>
+            Print upside down text
+            </summary>
+            <param name="text">Text to print</param>
+            <param name="alignment">Text alignment</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintTextWithFontAsync(System.String,System.Int32,MauiBoand.Models.TextAlignment)">
+            <summary>
+            Print text with custom font
+            </summary>
+            <param name="text">Text to print</param>
+            <param name="font">Font number (0-9)</param>
+            <param name="alignment">Text alignment</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PartialCutAsync">
+            <summary>
+            Print partial cut
+            </summary>
+            <returns>True if cut successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.FullCutAsync">
+            <summary>
+            Print full cut
+            </summary>
+            <returns>True if cut successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.FeedPaperAsync(System.Int32)">
+            <summary>
+            Feed paper forward
+            </summary>
+            <param name="lines">Number of lines to feed</param>
+            <returns>True if feed successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.FeedPaperBackwardAsync(System.Int32)">
+            <summary>
+            Feed paper backward
+            </summary>
+            <param name="lines">Number of lines to feed</param>
+            <returns>True if feed successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintBitmapAsync(System.Byte[],System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Print bitmap with custom width
+            </summary>
+            <param name="imageData">Image data</param>
+            <param name="width">Image width</param>
+            <param name="height">Image height</param>
+            <param name="mode">Print mode</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintBarcodeEscPosAsync(System.String,MauiBoand.Models.BarcodeType,System.Int32,System.Int32)">
+            <summary>
+            ESC/POS cihazları için özel barcode yazdırma metodu
+            </summary>
+            <param name="data">Barcode data</param>
+            <param name="barcodeType">Barcode type</param>
+            <param name="height">Barcode height</param>
+            <param name="width">Barcode width</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintQrCodeEscPosAsync(System.String,System.Int32,MauiBoand.Models.QrCodeErrorLevel)">
+            <summary>
+            ESC/POS cihazları için QR kod yazdırma metodu
+            </summary>
+            <param name="data">QR code data</param>
+            <param name="size">QR code size (1-8)</param>
+            <param name="errorLevel">Error correction level</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintSimpleBarcodeAsync(System.String,MauiBoand.Models.BarcodeType)">
+            <summary>
+            ESC/POS cihazları için basit barcode yazdırma metodu
+            </summary>
+            <param name="data">Barcode data</param>
+            <param name="barcodeType">Barcode type</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintSimpleQrCodeAsync(System.String,System.Int32)">
+            <summary>
+            ESC/POS cihazları için basit QR kod yazdırma metodu
+            </summary>
+            <param name="data">QR code data</param>
+            <param name="size">QR code size (1-8)</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintQrCodeAlternativeAsync(System.String,System.Int32)">
+            <summary>
+            ESC/POS cihazları için alternatif QR kod yazdırma metodu
+            </summary>
+            <param name="data">QR code data</param>
+            <param name="size">QR code size (1-8)</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IEscPosPrinterService.PrintQrCodeVerySimpleAsync(System.String,System.Int32)">
+            <summary>
+            ESC/POS cihazları için çok basit QR kod yazdırma metodu
+            </summary>
+            <param name="data">QR code data</param>
+            <param name="size">QR code size (1-8)</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.EscPosPrinterService.PrintSimpleBarcodeAsync(System.String,MauiBoand.Models.BarcodeType)">
+            <summary>
+            ESC/POS cihazları için basit barcode yazdırma metodu
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.EscPosPrinterService.PrintQrCodeAlternativeAsync(System.String,System.Int32)">
+            <summary>
+            ESC/POS cihazları için alternatif QR kod yazdırma metodu (daha basit)
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.EscPosPrinterService.PrintQrCodeVerySimpleAsync(System.String,System.Int32)">
+            <summary>
+            ESC/POS cihazları için çok basit QR kod yazdırma metodu (kaynaklardaki örneklere göre)
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.EscPosPrinterService.PrintSimpleQrCodeAsync(System.String,System.Int32)">
+            <summary>
+            ESC/POS cihazları için basit QR kod yazdırma metodu (interface uyumluluğu için)
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.EscPosPrinterService.PrintBarcodeEscPosAsync(System.String,MauiBoand.Models.BarcodeType,System.Int32,System.Int32)">
+            <summary>
+            ESC/POS cihazları için özel barcode yazdırma metodu
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.EscPosPrinterService.PrintQrCodeEscPosAsync(System.String,System.Int32,MauiBoand.Models.QrCodeErrorLevel)">
+            <summary>
+            ESC/POS cihazları için özel QR kod yazdırma metodu
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.EscPosPrinterService.PrintBarcodeAsync(System.String,MauiBoand.Models.BarcodeType,System.Int32,System.Int32)">
+            <summary>
+            Legacy barcode printing method (for backward compatibility)
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.EscPosPrinterService.PrintQrCodeAsync(System.String,System.Int32,MauiBoand.Models.QrCodeErrorLevel)">
+            <summary>
+            Legacy QR code printing method (for backward compatibility)
+            </summary>
+        </member>
+        <member name="E:MauiBoand.Services.IBluetoothService.ConnectionStateChanged">
+            <summary>
+            Event fired when connection state changes
+            </summary>
+        </member>
+        <member name="E:MauiBoand.Services.IBluetoothService.DeviceDiscovered">
+            <summary>
+            Event fired when a new device is discovered
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.IsBluetoothAvailableAsync">
+            <summary>
+            Check if Bluetooth is available and enabled
+            </summary>
+            <returns>True if Bluetooth is available and enabled</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.RequestPermissionsAsync">
+            <summary>
+            Request Bluetooth permissions
+            </summary>
+            <returns>True if permissions are granted</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.ScanForDevicesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Start scanning for Bluetooth devices
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>List of discovered devices</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.GetPairedDevicesAsync">
+            <summary>
+            Get paired/bonded devices
+            </summary>
+            <returns>List of paired devices</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.ConnectAsync(MauiBoand.Models.BluetoothDeviceModel)">
+            <summary>
+            Connect to a Bluetooth device
+            </summary>
+            <param name="device">Device to connect to</param>
+            <returns>True if connection successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.DisconnectAsync">
+            <summary>
+            Disconnect from current device
+            </summary>
+            <returns>True if disconnection successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.SendDataAsync(System.Byte[])">
+            <summary>
+            Send data to connected device
+            </summary>
+            <param name="data">Data to send</param>
+            <returns>True if data sent successfully</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.GetConnectionState">
+            <summary>
+            Get current connection state
+            </summary>
+            <returns>Current connection state</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IBluetoothService.GetConnectedDevice">
+            <summary>
+            Get currently connected device
+            </summary>
+            <returns>Connected device or null</returns>
+        </member>
+        <member name="T:MauiBoand.Services.ConnectionStateChangedEventArgs">
+            <summary>
+            Event arguments for connection state changes
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.ConnectionStateChangedEventArgs.PreviousState">
+            <summary>
+            Previous connection state
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.ConnectionStateChangedEventArgs.CurrentState">
+            <summary>
+            Current connection state
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.ConnectionStateChangedEventArgs.Device">
+            <summary>
+            Device associated with the state change
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.ConnectionStateChangedEventArgs.ErrorMessage">
+            <summary>
+            Error message if connection failed
+            </summary>
+        </member>
+        <member name="E:MauiBoand.Services.IPrinterService.PrintJobStatusChanged">
+            <summary>
+            Event fired when print job status changes
+            </summary>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.InitializeAsync">
+            <summary>
+            Initialize printer
+            </summary>
+            <returns>True if initialization successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.PrintTextAsync(System.String,MauiBoand.Models.TextAlignment,System.Boolean,System.Boolean)">
+            <summary>
+            Print text
+            </summary>
+            <param name="text">Text to print</param>
+            <param name="alignment">Text alignment</param>
+            <param name="isBold">Whether text is bold</param>
+            <param name="isUnderlined">Whether text is underlined</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.PrintBarcodeAsync(System.String,MauiBoand.Models.BarcodeType,System.Int32,System.Int32)">
+            <summary>
+            Print barcode
+            </summary>
+            <param name="data">Barcode data</param>
+            <param name="barcodeType">Barcode type</param>
+            <param name="height">Barcode height</param>
+            <param name="width">Barcode width</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.PrintQrCodeAsync(System.String,System.Int32,MauiBoand.Models.QrCodeErrorLevel)">
+            <summary>
+            Print QR code
+            </summary>
+            <param name="data">QR code data</param>
+            <param name="size">QR code size</param>
+            <param name="errorLevel">Error correction level</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.PrintImageAsync(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Print image
+            </summary>
+            <param name="imageData">Image data</param>
+            <param name="width">Image width</param>
+            <param name="height">Image height</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.PrintLineBreakAsync(System.Int32)">
+            <summary>
+            Print line break
+            </summary>
+            <param name="lines">Number of lines</param>
+            <returns>True if print successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.CutPaperAsync">
+            <summary>
+            Cut paper
+            </summary>
+            <returns>True if cut successful</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.PrintDataAsync(System.Collections.Generic.List{MauiBoand.Models.PrintDataModel})">
+            <summary>
+            Print multiple data items
+            </summary>
+            <param name="printData">List of print data</param>
+            <returns>True if all items printed successfully</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.GetPrinterStatusAsync">
+            <summary>
+            Get printer status
+            </summary>
+            <returns>Printer status information</returns>
+        </member>
+        <member name="M:MauiBoand.Services.IPrinterService.SetPrinterDarknessAsync(System.Int32)">
+            <summary>
+            Set printer darkness/contrast
+            </summary>
+            <param name="value">Darkness value (0-255)</param>
+            <returns>True if setting applied successfully</returns>
+        </member>
+        <member name="T:MauiBoand.Services.PrintJobStatusChangedEventArgs">
+            <summary>
+            Event arguments for print job status changes
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrintJobStatusChangedEventArgs.JobId">
+            <summary>
+            Print job ID
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrintJobStatusChangedEventArgs.Status">
+            <summary>
+            Current status
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrintJobStatusChangedEventArgs.Progress">
+            <summary>
+            Progress percentage (0-100)
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrintJobStatusChangedEventArgs.ErrorMessage">
+            <summary>
+            Error message if failed
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Services.PrintJobStatus">
+            <summary>
+            Print job status
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Services.PrintJobStatus.Queued">
+            <summary>
+            Job is queued
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Services.PrintJobStatus.Printing">
+            <summary>
+            Job is printing
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Services.PrintJobStatus.Completed">
+            <summary>
+            Job completed successfully
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Services.PrintJobStatus.Failed">
+            <summary>
+            Job failed
+            </summary>
+        </member>
+        <member name="F:MauiBoand.Services.PrintJobStatus.Cancelled">
+            <summary>
+            Job cancelled
+            </summary>
+        </member>
+        <member name="T:MauiBoand.Services.PrinterStatus">
+            <summary>
+            Printer status information
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrinterStatus.IsOnline">
+            <summary>
+            Whether printer is online
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrinterStatus.HasPaper">
+            <summary>
+            Whether printer has paper
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrinterStatus.IsCoverOpen">
+            <summary>
+            Whether printer cover is open
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrinterStatus.HasError">
+            <summary>
+            Whether printer has error
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrinterStatus.ErrorMessage">
+            <summary>
+            Error message if any
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrinterStatus.PaperRemaining">
+            <summary>
+            Paper remaining percentage
+            </summary>
+        </member>
+        <member name="P:MauiBoand.Services.PrinterStatus.Temperature">
+            <summary>
+            Print head temperature
+            </summary>
+        </member>
+    </members>
+</doc>

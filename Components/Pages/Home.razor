@@ -1,0 +1,334 @@
+﻿@page "/"
+@using System.Text;
+@using System.Text.Json;
+@using MauiBoand.Enum;
+@using MauiBoand.Models;
+@using MauiBoand.Services
+@inject MenuService MenuService
+@inject IServiceProvider ServiceProvider
+@inject IJSRuntime JSRuntime
+@inject NavMenuStateService NavMenuState
+
+@inject NavigationManager NavigationManager
+
+<div class="page-container">
+    <div class="menu-container">
+        @foreach (var item in menuItems)
+        {
+            <div class="menu-item @(item.IsSelected ? "selected" : "")" @onclick="() => ToggleItem(item)">
+                <div class="item-circle">
+                    <div class="item-name">@item.Name</div>
+                    <div class="item-price">NT$@item.Price</div>
+                </div>
+                @if (item.IsSelected)
+                {
+                    <div class="quantity-control">
+                        <button class="btn btn-outline-secondary btn-sm" @onclick:stopPropagation="true" @onclick="() => DecrementQuantity(item)" disabled="@(item.Quantity <= 1)">-</button>
+                        <span class="quantity-display">@item.Quantity</span>
+                        <button class="btn btn-outline-secondary btn-sm" @onclick:stopPropagation="true" @onclick="() => IncrementQuantity(item)">+</button>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="order-summary" @onclick="HandleCartClick">
+        <h1>購物車</h1>
+        <div class="total-amount">
+            總計: NT$@CalculateTotalAmount()
+        </div>
+        <button class="btn btn-success btn-order" @onclick:stopPropagation="true" @onclick="SaveAndPrintOrder">確認下單</button>
+    </div>
+</div>
+
+<style>
+    .page-container {
+        display: flex;
+        gap: 20px;
+    }
+
+    .menu-container {
+        flex: 1;
+        margin: 20px 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .order-summary {
+        width: 200px;
+        padding: 20px;
+        position: sticky;
+        top: 20px;
+        align-self: flex-start;
+    }
+
+    .total-amount {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin-bottom: 15px;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-radius: 4px;
+        text-align: center;
+    }
+
+    .btn-order {
+        width: 100%;
+        background-color: #4CAF50;  /* 自定義亮綠色 */
+        border-color: #4CAF50;
+        color: white;
+    }
+
+    .btn-order:hover {
+        background-color: #45a049;  /* 稍深的綠色用於懸停效果 */
+        border-color: #45a049;
+    }
+
+    .menu-item {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    .menu-item:hover .item-circle {
+        transform: scale(1.05);
+    }
+    .selected {
+        background-color: #e6f3ff;
+    }
+    .actions {
+        margin-top: 20px;
+    }
+    .btn {
+        margin-right: 10px;
+    }
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        margin-top: 5px;
+    }
+    .quantity-display {
+        margin: 0 10px;
+        font-size: 1.2em;
+    }
+    .item-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 2px solid #ddd;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+        padding: 10px;
+        background-color: white;
+        transition: all 0.2s ease;
+    }
+    .item-name {
+        font-size: 1.1em;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+    .item-price {
+        color: #666;
+        font-size: 0.9em;
+    }
+    .selected .item-circle {
+        border-color: #007bff;
+        background-color: #e6f3ff;
+    }
+</style>
+
+@code {
+    private List<MenuItem> menuItems = new();
+    private OrderData currentOrder;
+    private int cartClickCount = 0;
+
+    protected override void OnInitialized()
+    {
+        LoadItems();
+    }
+    private void LoadItems()
+    {
+        menuItems = MenuService.GetAllItems();
+        if (menuItems.Count == 0)
+        {
+            menuItems.Add(new MenuItem { Id = "1", Name = "大麥克", Price = 135, Description = "招牌漢堡" });
+            menuItems.Add(new MenuItem { Id = "2", Name = "雙層牛肉吉士堡", Price = 125, Description = "雙層純牛肉" });
+            menuItems.Add(new MenuItem { Id = "3", Name = "吉士漢堡", Price = 55, Description = "經典漢堡" });
+            menuItems.Add(new MenuItem { Id = "4", Name = "滿福堡", Price = 55, Description = "早餐漢堡" });
+            menuItems.Add(new MenuItem { Id = "5", Name = "麥香魚", Price = 75, Description = "魚肉漢堡" });
+        }
+    }
+
+
+    private void NavigateToPrinterSettings()
+    {
+        //NavigationManager.NavigateTo("/printer-settings");
+    }
+
+    // 修改 PrintOrder 方法以使用藍牙印表機
+    private async Task PrintOrder()
+    {
+        if (currentOrder == null)
+            return;
+            
+        var printContent = new StringBuilder();
+        printContent.AppendLine("=== 點餐單 ===");
+        printContent.AppendLine($"訂單編號: {currentOrder.OrderId:D4}");
+        printContent.AppendLine($"日期: {currentOrder.OrderDate:yyyy/MM/dd HH:mm}");
+        printContent.AppendLine("------------------------");
+        
+        foreach (var item in currentOrder.Items)
+        {
+            printContent.AppendLine($"{item.ItemName} x {item.Quantity} = NT${item.Price * item.Quantity}");
+        }
+        
+        printContent.AppendLine("------------------------");
+        printContent.AppendLine($"總計: NT${currentOrder.TotalAmount}");
+
+        if (!string.IsNullOrEmpty(currentOrder.Notes))
+        {
+            printContent.AppendLine($"\n備註: {currentOrder.Notes}");
+        }
+
+        
+
+        foreach (var item in menuItems)
+        {
+            item.IsSelected = false;    
+            item.Quantity = 0;  
+        }
+    }
+
+    private async Task SaveOrderToJson()
+    {
+        currentOrder = new OrderData
+        {
+            OrderId = await OrderData.GenerateOrderId(),
+            OrderDate = DateTime.Now,
+            Items = menuItems.Where(x => x.IsSelected && x.Quantity > 0)
+                           .Select(x => new OrderItem 
+                           { 
+                               ItemId = x.Id,
+                               ItemName = x.Name,
+                               Price = x.Price,
+                               Quantity = x.Quantity,
+                           })
+                           .ToList()
+        };
+
+        var fileName = $"order_{DateTime.Now:yyMMdd}.json";
+        var filePath = Path.Combine(FileSystem.AppDataDirectory, fileName);
+        
+        List<OrderData> orders = new();
+        
+        if (File.Exists(filePath))
+        {
+            try
+            {
+                var existingJson = await File.ReadAllTextAsync(filePath);
+                orders = JsonSerializer.Deserialize<List<OrderData>>(existingJson) ?? new();
+            }
+            catch
+            {
+                orders = new List<OrderData>();
+            }
+        }
+        
+        orders.Add(currentOrder);
+        
+        // 設定 JSON 序列化選項，使用 UTF-8 編碼並禁用 Unicode 轉義
+        var options = new JsonSerializerOptions 
+        { 
+            WriteIndented = true,
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(System.Text.Unicode.UnicodeRanges.All)
+        };
+        
+        var json = JsonSerializer.Serialize(orders, options);
+        await File.WriteAllTextAsync(filePath, json, Encoding.UTF8);
+        await JSRuntime.InvokeVoidAsync("alert", $"訂單已儲存至 {fileName}");
+    }
+
+    private async Task LoadMenuFromJson()
+    {
+        try
+        {
+            if (File.Exists("item.json"))
+            {
+                var json = await File.ReadAllTextAsync("item.json");
+                var loadedItems = JsonSerializer.Deserialize<List<MenuItem>>(json);
+                menuItems = loadedItems ?? new();
+                await JSRuntime.InvokeVoidAsync("alert", "菜單已載入");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", $"載入失敗: {ex.Message}");
+        }
+    }
+
+    private void IncrementQuantity(MenuItem item)
+    {
+        item.Quantity++;
+    }
+
+    private void DecrementQuantity(MenuItem item)
+    {
+        if (item.Quantity > 1)
+        {
+            item.Quantity--;
+        }
+    }
+
+    private void ToggleItem(MenuItem item)
+    {
+        item.IsSelected = !item.IsSelected;
+        if (item.IsSelected && item.Quantity == 0)
+        {
+            item.Quantity = 1;
+        }
+    }
+
+    private async Task SaveAndPrintOrder()
+    {
+        if (menuItems.All(x => !x.IsSelected || x.Quantity <= 0))
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "請至少選擇一個菜品並設定數量");
+            return;
+        }
+        await SaveOrderToJson();
+        await PrintOrder();
+    }
+
+    private decimal CalculateTotalAmount()
+    {
+        return menuItems
+            .Where(x => x.IsSelected && x.Quantity > 0)
+            .Sum(x => x.Price * x.Quantity);
+    }
+
+    private void HandleCartClick()
+    {
+        if (NavMenuState.IsNavMenuVisible)
+        {
+            // 如果 NavMenu 已顯示，一次點擊就隱藏
+            NavMenuState.HideNavMenu();
+            cartClickCount = 0;
+        }
+        else
+        {
+            // 如果 NavMenu 隱藏，累計點擊次數
+            cartClickCount++;
+            if (cartClickCount >= 5)
+            {
+                NavMenuState.ShowNavMenu();
+            }
+        }
+    }
+}
